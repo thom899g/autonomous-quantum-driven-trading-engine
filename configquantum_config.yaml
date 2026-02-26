@@ -1,0 +1,35 @@
+quantum:
+  backend: "qasm_simulator"
+  shots: 1024
+  optimization_level: 3
+  max_qubits: 32
+  
+encoding:
+  method: "amplitude_encoding"
+  normalization: "z_score"
+  feature_dimension: 8
+  time_windows: [5, 15, 30, 60]
+  
+qcnn:
+  layers:
+    convolutional:
+      depth: 3
+      filters: 4
+    pooling:
+      method: "measurement_reduction"
+    variational:
+      layers: 2
+      entanglement: "linear"
+  
+training:
+  batch_size: 32
+  learning_rate: 0.01
+  epochs: 100
+  validation_split: 0.2
+  
+firebase:
+  collection_trading: "quantum_trades"
+  collection_signals: "market_signals"
+  collection_models: "qcnn_models"
+  max_retries: 3
+  timeout_seconds: 10
